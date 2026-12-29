@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api, message } from "@/lib/api";
 import { ConsultantCases } from "./consultant";
+import { PayButton } from "./pay";
 import { useUser } from "./session";
 
 const card = "raised block rounded-2xl p-5";
@@ -22,7 +23,7 @@ export function Overview() {
   const { cases, load, error, setError } = useCases();
   const open = (c: Case) => !["WITHDRAWN", "CLOSED"].includes(c.status);
   return (
-    <section className="space-y-4">
+    <section className="space-y-8">
       <h1 className="text-2xl">Welcome, {publicId}</h1>
       <blockquote className="well rounded-2xl p-6 text-sm leading-7">
         The Lord is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.
@@ -34,15 +35,20 @@ export function Overview() {
           <Link key={to} href={`/me/${to}`} className={`${card} text-sm`}>{t}</Link>
         ))}
       </div>
+      <div className="space-y-3 border-t border-white/10 pt-8">
+        <h2 className="text-lg">Your cases</h2>
+        {cases.length === 0 && <p className="text-sm text-muted">Nothing shared yet.</p>}
       {cases.map((c) => (
-        <div key={c.id} className={`${card} !flex items-center justify-between gap-3 text-sm`}>
+        <div key={c.id} className={`${card} !flex flex-wrap items-center justify-between gap-3 text-sm`}>
           <span>{c.categories.join(", ")}<span className="block text-xs text-muted">{c.status.replaceAll("_", " ").toLowerCase()}</span></span>
-          <span className="flex flex-wrap justify-end gap-2">
+          <span className="flex flex-wrap items-center justify-end gap-2">
+          {c.status === "AWAITING_PAYMENT" && <PayButton getId={async () => c.id} />}
           {c.assignments.filter((a) => a.status === "ACTIVE").map((a) => <Link key={a.id} href={`/me/messages?c=${a.id}`} className="raised btn">Open messages</Link>)}
           {open(c) && <button onClick={() => api(`/confessions/${c.id}/withdraw`, "POST").then(load, (e) => setError(message(e)))} className="well btn">Withdraw</button>}
           </span>
         </div>
       ))}
+      </div>
       <p role="status" className="text-xs text-primary">{error}</p>
     </section>
   );

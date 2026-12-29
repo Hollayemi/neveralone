@@ -58,12 +58,12 @@ export function NamePicker() {
   // Generate suggestions only after mount (client-side) to avoid
   // hydration mismatches and to keep the initial render deterministic.
   useEffect(() => {
-    setIdeas(makeIdeas(3));
+    setIdeas(makeIdeas(2));
   }, []);
 
   const more = useCallback(() => {
     setIdeas((prev) => {
-      const next = makeIdeas(3);
+      const next = makeIdeas(2);
       // Avoid repeating the currently shown ideas when possible.
       return next.some((idea) => prev.includes(idea))
         ? Array.from(new Set([...prev, ...next])).slice(-3)

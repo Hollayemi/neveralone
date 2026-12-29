@@ -7,11 +7,11 @@ export const pages: Record<string, Page> = {
     sections: [
       ["Create a private account", "Pick a private sign-in name and a password. Consultants never see that name, only an anonymous ID. We do not ask for your email or phone number. Keep your recovery code safe."],
       ["Share what you are carrying", "Choose one or more areas, then write in your own words. You do not need to have it all figured out, or pretend to be doing better than you are.", ["Sexual temptation and pornography", "Gambling, substances and other habits", "Doubt, prayerlessness or feeling far from God", "Anger, jealousy and bitterness", "Unforgiveness, betrayal and conflict", "Pride, lying, envy or anything else"]],
-      ["Choose who walks with you", "Pick a consultant by their areas of focus, languages and availability, or ask to be matched. A consultant may decline, and you will be able to choose again. You can also ask to change later."],
+      ["Get matched", "We match you automatically with an available consultant. If they cannot take your case, we find another."],
       ["Talk privately", "You exchange one to one messages with your consultant. Notifications never show what you wrote or which area you chose."],
       ["Build a plan together", "You agree on a focus, a goal and how often to check in. You can change, pause or end it.", ["A short optional check-in", "Reflection and scripture", "A regular follow-up with your consultant", "A review of your goals"]],
       ["When things are hard", "If you have a setback or miss a check-in, nothing is reset and nobody scores you. You can ask to talk, or simply continue."],
-      ["Fees", "Some services may carry a fee. Prices are not yet set and will be shown before you pay. Safety information and your existing conversations are never charged for."],
+      ["Fees", "There is a small commitment fee for each case, shown before you pay. Safety information and your existing conversations are never charged for."],
     ],
   },
   privacy: {

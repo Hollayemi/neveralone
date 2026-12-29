@@ -1,0 +1,25 @@
+"use client";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { api, message } from "@/lib/api";
+
+export function PaymentResult() {
+  const [note, setNote] = useState("Checking your payment");
+  const check = useCallback(() => {
+    const reference = new URLSearchParams(window.location.search).get("reference");
+    api<{ paid: boolean }>("/payments/verify", "POST", { reference }).then(
+      (r) => setNote(r.paid ? "Payment received. We are matching you with a consultant, and the chat opens when they accept." : "We have not received this payment yet."),
+      (e) => setNote(message(e)),
+    );
+  }, []);
+  useEffect(check, [check]);
+  return (
+    <div className="space-y-5">
+      <p role="status" className="text-sm leading-7">{note}</p>
+      <div className="flex justify-center gap-3">
+        <button onClick={check} className="well btn">Check again</button>
+        <Link href="/me/home" className="raised btn">Go to Home</Link>
+      </div>
+    </div>
+  );
+}
