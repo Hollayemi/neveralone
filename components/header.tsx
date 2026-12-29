@@ -23,7 +23,7 @@ export function Header() {
       className={path === href ? "underline underline-offset-4" : "text-muted transition-colors hover:text-text"}>{label}</Link>
   ));
   return (
-    <header className="absolute inset-x-0 top-0 z-20 px-5 py-5 md:px-12">
+    <header className="fixed inset-x-0 top-0 z-30 border-b border-white/5 bg-ink/80 px-5 py-4 backdrop-blur-md md:px-12">
       <Reveal className="grid grid-cols-[1fr_auto] items-center text-[13px] md:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className="flex items-center gap-2.5 justify-self-start">
           <Image src="/logo.png" alt="" width={28} height={28} className="size-7 object-contain" preload />

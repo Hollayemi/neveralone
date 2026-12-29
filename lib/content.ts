@@ -5,7 +5,7 @@ export const pages: Record<string, Page> = {
     title: "How we help you",
     intro: "Support that continues after the first conversation. Here is what happens at each step.",
     sections: [
-      ["Create a private account", "You receive an anonymous ID and set a password. We do not ask for your name, email or phone number. Keep your recovery code safe."],
+      ["Create a private account", "Pick a private sign-in name and a password. Consultants never see that name, only an anonymous ID. We do not ask for your email or phone number. Keep your recovery code safe."],
       ["Share what you are carrying", "Choose one or more areas, then write in your own words. You do not need to have it all figured out, or pretend to be doing better than you are.", ["Sexual temptation and pornography", "Gambling, substances and other habits", "Doubt, prayerlessness or feeling far from God", "Anger, jealousy and bitterness", "Unforgiveness, betrayal and conflict", "Pride, lying, envy or anything else"]],
       ["Choose who walks with you", "Pick a consultant by their areas of focus, languages and availability, or ask to be matched. A consultant may decline, and you will be able to choose again. You can also ask to change later."],
       ["Talk privately", "You exchange one to one messages with your consultant. Notifications never show what you wrote or which area you chose."],
