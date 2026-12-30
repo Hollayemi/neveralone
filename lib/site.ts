@@ -9,9 +9,16 @@ export type Site = {
 
 // Safe values until the server answers, so an emergency number is always on screen.
 const fallback: Site = {
-  emergencyNumber: "112", emergencyNote: "In immediate danger, call emergency services or go to someone you trust.",
-  helplinePhone: "", supportEmail: "", announcement: "", donationNote: "", donationsEnabled: "true",
-  coverMonths: "2", timezone: "Africa/Lagos", pushKey: "",
+  emergencyNumber: "08147702684",
+  emergencyNote: "In immediate danger, call emergency services or go to someone you trust.",
+  helplinePhone: "", 
+  supportEmail: "support@notalone.org", 
+  announcement: "", 
+  donationNote: "", 
+  donationsEnabled: "true",
+  coverMonths: "2", 
+  timezone: "Africa/Lagos", 
+  pushKey: "",
 };
 
 export function useSite() {
