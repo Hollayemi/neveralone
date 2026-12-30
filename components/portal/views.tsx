@@ -6,7 +6,7 @@ import { currentSubscription, disablePush, enablePush, pushSupported } from "@/l
 import { useSite } from "@/lib/site";
 import { verseFor } from "@/lib/verses";
 import { InstallApp } from "../install";
-import { Celebrations } from "./community";
+import { Celebrations } from "./celebrations";
 import { conduct, ConsultantCases } from "./consultant";
 import type { Journey } from "./journey";
 import { marks } from "./journey";
@@ -85,7 +85,7 @@ export function Overview() {
               {c.status === "AWAITING_PAYMENT" && <PayButton getId={async () => c.id} />}
               {renewable(c) && <PayButton label="Renew" getId={async () => c.id} />}
               {c.assignments.filter((a) => a.status === "ACTIVE").map((a) => <Link key={a.id} href={`/me/messages?c=${a.id}`} className="raised btn">Open messages</Link>)}
-              {open(c) && <button onClick={() => window.confirm("Withdraw this case?") && api(`/confessions/${c.id}/withdraw`, "POST").then(load, (e) => setError(message(e)))} className="well btn">Withdraw</button>}
+              {open(c) && <button onClick={() => window.confirm(c.status === "AWAITING_PAYMENT" ? "Withdraw this case?" : "Withdraw this case? Your payment will not be refunded.") && api(`/confessions/${c.id}/withdraw`, "POST").then(load, (e) => setError(message(e)))} className="well btn">Withdraw</button>}
             </span>
           </div>
         ))}

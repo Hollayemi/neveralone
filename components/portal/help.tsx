@@ -2,14 +2,15 @@
 "use client";
 import { ArrowUp, Flag, Phone } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, message } from "@/lib/api";
+import { api, message, upload } from "@/lib/api";
 import { useLive } from "@/lib/live";
 import { tel, useSite } from "@/lib/site";
 import { verseFor } from "@/lib/verses";
 import { useUser } from "./session";
+import { Recorder, VoiceNote } from "./voice";
 
 type Request = { id: string; status: "WAITING" | "ACTIVE" | "CLOSED"; escalated: boolean; consultant: string | null };
-type Line = { id: string; mine: boolean; body: string };
+type Line = { id: string; mine: boolean; body: string | null; voiceSeconds: number | null };
 
 export function HelpNow() {
   const { role } = useUser();
@@ -96,15 +97,20 @@ export function HelpNow() {
       {id && (
         <div className="space-y-3 rounded-3xl bg-panel p-3">
           <header className="flex items-center gap-3 px-2 text-sm">
-            <span className="flex-1">{answering ? "Listen first. Pray with them." : request?.consultant ? `${request.consultant} is here` : "You can start writing"}</span>
+            <span className="flex-1">{answering ? "Listen first. Pray with them." : request?.consultant ? `${request.consultant} is here` : "Write or record a voice note"}</span>
             <button onClick={report} aria-label="Report"><Flag size={15} /></button>
             <button onClick={end} className="well btn">End</button>
           </header>
           <div className="max-h-[45svh] space-y-3 overflow-y-auto p-2">
-            {chat.map((m) => <p key={m.id} className={`w-fit max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-sm ${m.mine ? "ml-auto bg-primary/15" : "well"}`}>{m.body}</p>)}
+            {chat.map((m) => (
+              <div key={m.id} className={`w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-sm ${m.mine ? "ml-auto bg-primary/15" : "well"}`}>
+                {m.voiceSeconds ? <VoiceNote path={`/help/${id}/messages/${m.id}/audio`} seconds={m.voiceSeconds} /> : m.body}
+              </div>
+            ))}
           </div>
           <form onSubmit={(e) => { e.preventDefault(); send(); }} className="well flex items-center gap-2 rounded-full p-1.5 pl-4">
             <input value={text} maxLength={2000} onChange={(e) => setText(e.target.value)} aria-label="Message" placeholder="Write a message" className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
+            <Recorder key={id} onError={setNote} onSend={async (audio, seconds) => { setNote(""); await upload(`/help/${id}/voice?seconds=${seconds}`, audio); loadChat(); }} />
             <button aria-label="Send" className="raised grid size-9 place-items-center rounded-full"><ArrowUp size={16} /></button>
           </form>
         </div>

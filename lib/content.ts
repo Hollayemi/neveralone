@@ -57,7 +57,7 @@ export const pages: Record<string, Page> = {
       ["Who may use it", "You must be 18 or older and tell the truth about your age. One person, one account."],
       ["What it is", "Christian encouragement, prayer and fellowship. It is not therapy, medical care, legal advice or an emergency service."],
       ["How to behave", "Treat others with respect.", ["Do not share anyone's identity or private details", "Do not ask for money or private contact", "Do not post abuse, sexual content or threats", "Report anything that worries you"]],
-      ["Fees, refunds and gifts", "The commitment fee covers the period shown before you pay. Money paid for a closed or already covered case is returned. Ask for any other refund through support. Donations are gifts and do not buy priority."],
+      ["Fees and gifts", "The commitment fee covers the period shown before you pay. Payments are not refundable, except where the law requires it. Paying again adds another period. Donations are gifts and do not buy priority."],
       ["Suspension", "We may remove content or suspend an account that breaks these terms or puts someone at risk."],
       ["Limits", "We cannot promise any outcome, a reply within a set time, or that the service is always available."],
     ],

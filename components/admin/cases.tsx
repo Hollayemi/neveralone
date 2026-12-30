@@ -35,7 +35,7 @@ export function AdminCases() {
   }
 
   return (
-    <section className="mt-10 space-y-3">
+    <section className="space-y-3">
       <div className="flex items-center justify-between">
         <h2 className="text-xl">Waiting for a consultant</h2>
         <button onClick={load} className="well btn">Refresh</button>

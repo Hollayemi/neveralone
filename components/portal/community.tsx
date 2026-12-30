@@ -1,31 +1,11 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
-import { PartyPopper, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api, message } from "@/lib/api";
-import { useLive } from "@/lib/live";
+import { Celebrations } from "./celebrations";
 
-type Celebration = { id: string; days: number; alias: string; mine: boolean; cheered: boolean; cheers: number };
 type Testimony = { id: string; body: string; rating: number | null; status: string; alias: string; mine: boolean; amened: boolean; amens: number };
-
-export function Celebrations({ limit }: { limit?: number }) {
-  const [items, setItems] = useState<Celebration[]>([]);
-  const load = useCallback(() => api<Celebration[]>("/celebrations").then(setItems, () => undefined), []);
-  useEffect(() => { load(); }, [load]);
-  useLive({ celebration: load });
-  return (
-    <div className="space-y-2">
-      {items.length === 0 && <p className="text-sm text-muted">No celebrations yet. Yours could be the first.</p>}
-      {items.slice(0, limit).map((c) => (
-        <div key={c.id} className="raised flex items-center gap-3 rounded-2xl p-4 text-sm">
-          <PartyPopper size={18} className="text-primary" />
-          <p className="flex-1">{c.mine ? "You" : c.alias} reached {c.days} days</p>
-          <button disabled={c.mine || c.cheered} onClick={() => api(`/celebrations/${c.id}/cheer`, "POST").then(load, () => undefined)}
-            className={`btn ${c.cheered ? "text-primary" : "well"}`}>{c.mine ? `${c.cheers} celebrating` : c.cheered ? `Celebrated · ${c.cheers}` : `Celebrate · ${c.cheers}`}</button>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function Community() {
   const [view, setView] = useState<"testimonies" | "celebrations">("testimonies");
@@ -34,6 +14,8 @@ export function Community() {
   const [note, setNote] = useState("");
   const load = useCallback(() => api<Testimony[]>("/testimonies").then(setItems, (e) => setNote(message(e))), []);
   useEffect(() => { load(); }, [load]);
+  // Notifications about a celebration link straight to that view.
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("view") === "celebrations") setView("celebrations"); }, []);
   const run = (action: () => Promise<unknown>) => action().then(load).catch((e) => setNote(message(e)));
 
   async function share(e: FormEvent<HTMLFormElement>) {

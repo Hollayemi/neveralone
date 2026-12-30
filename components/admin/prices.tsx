@@ -23,7 +23,7 @@ export function AdminPrices() {
   }
 
   return (
-    <section className="mt-10 space-y-3">
+    <section className="space-y-3">
       <h2 className="text-xl">Commitment fee</h2>
       {prices.map((p) => (
         <form key={p.currency} onSubmit={(e) => { e.preventDefault(); save(p.currency, String(new FormData(e.currentTarget).get("value"))); }} className="raised flex items-center gap-3 rounded-2xl p-4 text-sm">

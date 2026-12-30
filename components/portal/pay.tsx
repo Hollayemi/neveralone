@@ -39,6 +39,7 @@ export function PayButton({ getId, disabled, label = "Pay" }: { getId: () => Pro
         )}
         <button onClick={pay} disabled={disabled || busy || !price} className="raised btn disabled:opacity-35">{price ? `${label} ${money(price)}` : label}</button>
       </div>
+      <p className="text-xs text-muted">Payments are not refundable.</p>
       <p role="status" className="text-xs text-primary">{note}</p>
     </div>
   );

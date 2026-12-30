@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
+import { confetti } from "../confetti";
 import { CalendarPlus, ChevronLeft, ChevronRight, PartyPopper, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
@@ -66,6 +67,7 @@ function Calendar({ journey, onChange }: { journey: Journey; onChange: () => voi
   async function celebrate() {
     try {
       const { alias } = await api<{ alias: string }>(`/journeys/${journey.id}/celebrate`, "POST");
+      confetti();
       setNote(`Shared as ${alias}. Everyone can celebrate with you.`);
       onChange();
     } catch (error) {

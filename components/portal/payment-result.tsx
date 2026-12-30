@@ -7,9 +7,8 @@ export function PaymentResult() {
   const [note, setNote] = useState("Checking your payment");
   const check = useCallback(() => {
     const reference = new URLSearchParams(window.location.search).get("reference");
-    api<{ paid: boolean; refunding: boolean }>("/payments/verify", "POST", { reference }).then(
+    api<{ paid: boolean }>("/payments/verify", "POST", { reference }).then(
       (r) => setNote(!r.paid ? "We have not received this payment yet."
-        : r.refunding ? "This case was already closed or paid for, so your money is being returned."
         : "Payment received. If you do not have a consultant yet, we are matching you now."),
       (e) => setNote(message(e)),
     );

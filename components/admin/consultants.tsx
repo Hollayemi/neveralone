@@ -1,5 +1,5 @@
 "use client";
-import { Eye, EyeOff, LogOut, Plus } from "lucide-react";
+import { Eye, EyeOff, Plus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { api, message } from "@/lib/api";
 import { Reveal } from "../motion";
@@ -42,8 +42,7 @@ export function AdminConsultants() {
   return (
     <Reveal className="space-y-4">
       <header className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl">Consultants</h1>
-        <button onClick={() => api("/auth/logout", "POST").finally(() => window.location.assign("/auth/login"))} className="well btn flex items-center gap-2"><LogOut size={14} />Sign out</button>
+        <h2 className="text-xl">Consultants</h2>
       </header>
       <div className="flex flex-wrap items-center gap-2">
         {(["ALL", "PENDING", "APPROVED", "SUSPENDED"] as const).map((f) => (
