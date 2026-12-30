@@ -36,6 +36,22 @@ export async function api<T = void>(path: string, method = "GET", body?: unknown
   return data as T;
 }
 
+// For recordings, which are sent and received as raw bytes rather than JSON.
+async function raw(path: string, init: RequestInit) {
+  const go = () => fetch(`${API_URL}/api/v1${path}`, {
+    ...init, credentials: "include", headers: { ...init.headers, authorization: `Bearer ${token}` },
+  });
+  let res = await go();
+  if (res.status === 401 && (await refresh())) res = await go();
+  if (!res.ok) {
+    const data = await res.json().catch(() => undefined);
+    throw new Error([data?.message].flat()[0] ?? "Something went wrong");
+  }
+  return res;
+}
+export const upload = (path: string, body: Blob) => raw(path, { method: "POST", body, headers: { "content-type": body.type.split(";")[0] } }).then((r) => r.json());
+export const download = (path: string) => raw(path, { method: "GET" }).then((r) => r.blob());
+
 export const message = (error: unknown) =>
   error instanceof TypeError ? "Could not reach the server." : (error as Error).message;
 

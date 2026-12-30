@@ -1,7 +1,6 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Cormorant_Garamond } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,9 +8,7 @@ import { useState } from "react";
 import { useSession } from "@/lib/session";
 import { Reveal } from "./motion";
 
-const wordmark = Cormorant_Garamond({ subsets: ["latin"], weight: "600" });
-
-const links = [["Home", "/"], ["How it works", "/how-it-works"], ["Privacy", "/privacy"], ["Safety", "/safety"], ["Questions", "/questions"]];
+const links = [["Home", "/"], ["How it works", "/how-it-works"], ["Privacy", "/privacy"], ["Safety", "/safety"], ["Questions", "/questions"], ["Donate", "/donate"]];
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -27,7 +24,7 @@ export function Header() {
       <Reveal className="grid grid-cols-[1fr_auto] items-center text-[13px] md:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className="flex items-center gap-2.5 justify-self-start">
           <Image src="/logo.png" alt="" width={28} height={28} className="size-7 object-contain" preload />
-          <span className={`${wordmark.className} text-[22px] leading-none tracking-wide`}>Never Alone</span>
+          <span className="font-['Cormorant_Garamond'] text-[22px] font-semibold leading-none tracking-wide">Never Alone</span>
         </Link>
         <nav className="hidden gap-7 md:flex">{nav}</nav>
         <div className="flex items-center justify-end gap-5">

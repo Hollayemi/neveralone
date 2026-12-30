@@ -50,7 +50,7 @@ export function Confess() {
         <p className="text-xs text-muted">Leave out real names, addresses and phone numbers.</p>
       </>)}
       {step === 2 && (<>
-        <p className="text-sm leading-7 text-muted">A small fee shows commitment to the journey. After payment we match you with an available consultant automatically.</p>
+        <p className="text-sm leading-7 text-muted">A small fee shows commitment to the journey. After payment we match you with an available consultant automatically. It covers two months, starting when your consultant accepts. Urgent help is always free.</p>
         <p className="text-xs text-muted">In immediate danger, do not wait. Contact local emergency services or someone you trust.</p>
         <PayButton getId={save} />
       </>)}

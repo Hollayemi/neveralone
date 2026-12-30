@@ -6,7 +6,7 @@ export type Price = { currency: string; amount: number };
 export const money = ({ currency, amount }: Price) =>
   new Intl.NumberFormat("en", { style: "currency", currency, currencyDisplay: "narrowSymbol" }).format(amount / 100);
 
-export function PayButton({ getId, disabled }: { getId: () => Promise<string>; disabled?: boolean }) {
+export function PayButton({ getId, disabled, label = "Pay" }: { getId: () => Promise<string>; disabled?: boolean; label?: string }) {
   const [prices, setPrices] = useState<Price[]>([]);
   const [currency, setCurrency] = useState("NGN");
   const [busy, setBusy] = useState(false);
@@ -37,7 +37,7 @@ export function PayButton({ getId, disabled }: { getId: () => Promise<string>; d
             <option value="USD">Outside Nigeria</option>
           </select>
         )}
-        <button onClick={pay} disabled={disabled || busy || !price} className="raised btn disabled:opacity-35">{price ? `Pay ${money(price)}` : "Pay"}</button>
+        <button onClick={pay} disabled={disabled || busy || !price} className="raised btn disabled:opacity-35">{price ? `${label} ${money(price)}` : label}</button>
       </div>
       <p role="status" className="text-xs text-primary">{note}</p>
     </div>

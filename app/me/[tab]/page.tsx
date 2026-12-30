@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { Shell, tabs, type Tab } from "@/components/portal/shell";
+import { Shell } from "@/components/portal/shell";
+import { tabs, type Tab } from "@/components/portal/tabs";
 
 export const generateStaticParams = () => tabs.map(([tab]) => ({ tab }));
 

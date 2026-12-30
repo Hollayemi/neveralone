@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { EmergencyLine } from "@/components/emergency";
 import { Header } from "@/components/header";
 import { Reveal } from "@/components/motion";
 import { StartButton } from "@/components/start-button";
@@ -31,7 +32,8 @@ export default async function InfoPage({ params }: PageProps<"/[slug]">) {
             </Reveal>
           ))}
         </div>
-        <div className="mt-12 text-center"><StartButton className="inline-block" /></div>
+        <EmergencyLine className="mt-8 text-center text-xs text-muted" />
+        <div className="mt-8 text-center"><StartButton className="inline-block" /></div>
       </main>
     </>
   );

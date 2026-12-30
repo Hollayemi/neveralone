@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { api, message } from "@/lib/api";
 import { NamePicker } from "./name-picker";
+import { ConsentFields } from "./portal/session";
 import { destination } from "@/lib/session";
 import { Reveal } from "./motion";
 
@@ -48,7 +49,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
         const { user } = await api<{ user: { role: string } }>("/auth/login", "POST", { loginName, password });
         router.push(destination(user.role));
       } else if (mode === "register") {
-        const res = await api<{ recoveryCode: string }>("/auth/register", "POST", { loginName, password });
+        const res = await api<{ recoveryCode: string }>("/auth/register", "POST", {
+          loginName, password, birthDate: data.get("birthDate"), consent: data.get("consent") === "on",
+        });
         setDone({ signInName: loginName.toLowerCase(), code: res.recoveryCode });
       } else {
         const res = await api<{ recoveryCode: string; signInName: string }>("/auth/recover", "POST", { password, recoveryCode: data.get("code") });
@@ -84,6 +87,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             {mode === "recover" && <Field label="Recovery code" name="code" secret />}
             <Field label={mode === "recover" ? "New password" : "Password"} name="password" secret min={mode === "login" ? undefined : 10} auto={mode === "login" ? "current-password" : "new-password"} />
             {mode !== "login" && <Field label="Confirm password (at least 10 characters)" name="confirm" secret auto="new-password" />}
+            {mode === "register" && <ConsentFields />}
             <button disabled={busy} className="raised btn !mt-7 w-full disabled:opacity-40">{action}</button>
           </form>
         )}

@@ -1,4 +1,6 @@
 import { Composer } from "@/components/composer";
+import { EmergencyLine } from "@/components/emergency";
+import { InstallApp } from "@/components/install";
 import { Header } from "@/components/header";
 import { Reveal } from "@/components/motion";
 import { StartButton } from "@/components/start-button";
@@ -30,7 +32,8 @@ export default function Home() {
           <StartButton className="relative mb-0.5" />
         </div>
         <Reveal delay={0.3} className="flex flex-1 items-center py-6"><Composer /></Reveal>
-        <p className="px-5 text-xs text-muted">Not an emergency service. In immediate danger, contact local emergency services or someone you trust.</p>
+        <InstallApp className="mx-auto mb-3 px-5" />
+        <EmergencyLine className="px-5 text-xs text-muted" />
       </main>
     </>
   );
